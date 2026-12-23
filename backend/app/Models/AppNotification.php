@@ -10,7 +10,7 @@ class AppNotification extends Model
 
     protected $fillable = [
         'user_id', 'title', 'message', 'type',
-        'reference_type', 'reference_id', 'is_read'
+        'reference_type', 'reference_id', 'is_read',
     ];
 
     protected function casts(): array

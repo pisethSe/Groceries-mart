@@ -6,14 +6,14 @@ A neighborhood market in Phnom Penh. A shopper should be able to find a category
 
 Use the [basket and leaf](backend/public/images/logo.svg) alongside the Groceries-mart wordmark. The [produce crate illustration](public/harvest.svg) belongs on the home page. Use cutout photos in the catalog so the product and its selling unit stay easy to compare.
 
-| Role | Color | Use |
-| --- | --- | --- |
-| Forest | `#105539` | Logo, primary actions and prices |
-| Ink | `#19372a` | Titles and body text |
+| Role      | Color     | Use                                   |
+| --------- | --------- | ------------------------------------- |
+| Forest    | `#105539` | Logo, primary actions and prices      |
+| Ink       | `#19372a` | Titles and body text                  |
 | Secondary | `#58695e` | Pack sizes and supporting information |
-| Border | `#e1e5dc` | Rows, cards and fields |
-| Paper | `#fffef9` | Page background |
-| Cream | `#ffefc9` | Home illustration background |
+| Border    | `#e1e5dc` | Rows, cards and fields                |
+| Paper     | `#fffef9` | Page background                       |
+| Cream     | `#ffefc9` | Home illustration background          |
 
 Fraunces sets the English display headings. Use DM Sans for controls, prices and body copy and Noto Sans Khmer for Khmer script. Keep tabular numerals in prices and staff tables.
 

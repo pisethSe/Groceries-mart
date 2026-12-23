@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Customer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,7 +14,7 @@ class ProfileTest extends TestCase
     public function test_profile_page_is_displayed(): void
     {
         $user = User::factory()->create();
-        \App\Models\Customer::create([
+        Customer::create([
             'user_id' => $user->id,
             'address' => 'Test Address',
             'city' => 'Phnom Penh',
@@ -29,7 +30,7 @@ class ProfileTest extends TestCase
     public function test_profile_information_can_be_updated(): void
     {
         $user = User::factory()->create();
-        \App\Models\Customer::create([
+        Customer::create([
             'user_id' => $user->id,
             'address' => 'Test Address',
             'city' => 'Phnom Penh',
@@ -56,7 +57,7 @@ class ProfileTest extends TestCase
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
         $user = User::factory()->create();
-        \App\Models\Customer::create([
+        Customer::create([
             'user_id' => $user->id,
             'address' => 'Test Address',
             'city' => 'Phnom Penh',
@@ -79,7 +80,7 @@ class ProfileTest extends TestCase
     public function test_user_can_delete_their_account(): void
     {
         $user = User::factory()->create();
-        \App\Models\Customer::create([
+        Customer::create([
             'user_id' => $user->id,
             'address' => 'Test Address',
             'city' => 'Phnom Penh',
@@ -102,7 +103,7 @@ class ProfileTest extends TestCase
     public function test_correct_password_must_be_provided_to_delete_account(): void
     {
         $user = User::factory()->create();
-        \App\Models\Customer::create([
+        Customer::create([
             'user_id' => $user->id,
             'address' => 'Test Address',
             'city' => 'Phnom Penh',

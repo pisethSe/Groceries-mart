@@ -8,7 +8,7 @@ class Supplier extends Model
 {
     protected $fillable = [
         'supplier_name', 'contact_person', 'phone',
-        'email', 'address', 'status'
+        'email', 'address', 'status',
     ];
 
     public function products()

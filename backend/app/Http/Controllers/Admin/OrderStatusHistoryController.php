@@ -14,6 +14,7 @@ class OrderStatusHistoryController extends Controller
             ->with('changedBy')
             ->latest()
             ->get();
+
         return view('admin.order_status_histories.index', compact('order', 'histories'));
     }
 }

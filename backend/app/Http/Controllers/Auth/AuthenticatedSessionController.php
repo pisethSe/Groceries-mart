@@ -35,6 +35,7 @@ class AuthenticatedSessionController extends Controller
         if ($user->role === 'delivery') {
             return redirect()->intended(route('delivery.dashboard'));
         }
+
         return redirect()->intended(route('home'));
     }
 

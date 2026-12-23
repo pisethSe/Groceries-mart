@@ -8,7 +8,7 @@ class OrderStatusHistory extends Model
 {
     protected $fillable = [
         'order_id', 'old_status', 'new_status',
-        'changed_by', 'cancel_reason'
+        'changed_by', 'cancel_reason',
     ];
 
     public function order()
