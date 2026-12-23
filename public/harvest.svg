@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 380" fill="none">
+<title>A wooden market crate with vegetables, a baguette, citrus and garden herbs</title>
+<defs>
+ <g id="leaf">
+  <path d="M1 1C-19-29-73-39-58-70c-31-23-8-56 19-34-8-30 20-42 33-26 18-28 42-3 31 22 30-10 45 20 18 39 22 24-28 45-42 70Z" fill="currentColor"/>
+  <path d="M1-5q-3-48-14-109M-5-46l-34-23m29 0 27-23m-29 7-24-13m31 66 30-27" stroke="#c9dc76" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="tomato">
+  <path d="M-2-33C43-49 57 18 20 35-15 53-51 21-41-12-35-31-19-38-2-33Z" fill="#ee4a2d"/>
+  <path d="M-37 15c28 23 70 8 73-27 17 48-45 75-73 27" fill="#ca3021"/>
+  <path d="m-5-27-21-7 14 12-13 6 19-1 6 12 5-13 19 3-17-12 10-11-17 8z" fill="#1b6639"/>
+  <path d="M-2-23q-2-16 5-23" stroke="#22673c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-27-8q-5 6-4 13" stroke="#ff9a64" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <g id="orange">
+  <circle r="42" fill="#f68c20"/>
+  <path d="M-40 11Q7 55 40-13C54 39-21 69-40 11" fill="#ec6819"/>
+  <path d="M-4-35q-12-39-54-25Q-31-29-4-35" fill="#266a3a"/>
+  <path d="M-5-35q7-31 37-30-5 23-37 30" fill="#56883e"/>
+  <path d="M-27-13l7-6m-10 17v1m12-9v1m9-8v1" stroke="#ffd05b" stroke-linecap="round" stroke-width="4"/>
+ </g>
+ <g id="carrot">
+  <path d="M-6-21Q-31-66-22-96c14 3 23 24 24 41 3-30 17-53 28-53q8 24-13 65 15-29 39-26-6 26-49 54" fill="#247244"/>
+  <path d="M-24-21c2-16 50-16 49 0Q18 49-4 120q-5 11-9-1c-1-23-19-107-11-140Z" fill="#ff842b"/>
+  <path d="M25-21Q16 54-5 121L9-29Z" fill="#ef5d20"/>
+  <path d="m-22 1 18 1m-17 14 10 1M19 34 2 31m-21 17h10" stroke="#cb451b" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="plank">
+  <path d="M0 0h320v35H0z" fill="#e79846"/>
+  <path d="M0 0h320v4H0z" fill="#ffca77"/>
+  <path d="M16 21q37-7 95-3t65-3m72 11 56-3M207 11l76-1M54 29q31-4 81 0" stroke="#c16d30" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#723c22"><circle cx="10" cy="16" r="2.7"/><circle cx="310" cy="16" r="2.7"/></g>
+ </g>
+ <g id="sprig" fill="#236940">
+  <path d="M1 0q5-91 35-127" stroke="#236940" stroke-width="4"/>
+  <path d="M2-15Q-33-36-19-64 7-52 2-15m7-28q-20-35-1-51Q23-74 9-43m6-19q1-40 42-41Q49-70 15-62M5-27q12-38 38-33Q32-35 5-27m21-81q-6-35 24-50 7 23-24 50"/>
+ </g>
+ <pattern id="field" width="23" height="15" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)"><path d="M5 0v15" stroke="#a1bb60" stroke-width="7"/></pattern>
+ <pattern id="cloth" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff6d9"/><path d="M7 0v28M0 7h28" stroke="#e95536" stroke-width="14" opacity=".55"/></pattern>
+ <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#7c4919"/></pattern>
+</defs>
+<!-- Farm on the far bank -->
+<circle cx="500" cy="158" r="136" fill="#ffda75"/>
+<g stroke="#ffce5b" stroke-linecap="round" stroke-width="5"><path d="m594 44 12-18m18 54 23-12m-8 48 33-5M361 54l-21-21m39 5-9-25"/></g>
+<path d="M3 307q90-133 223-119 87 12 201 52Q601 98 737 152v220H3Z" fill="#c0d685"/>
+<path d="M460 245Q596 116 737 159v135Z" fill="url(#field)"/>
+<path d="M15 317q183-147 502-93 108 19 203 54v103H0Z" fill="#87b267"/>
+<path d="M0 363q133-91 291-96 244 29 429-23v139H0" fill="#c9db82"/>
+<path d="M-15 377q164-60 253-71M40 387q99-48 207-72m-125 68q64-35 150-59m303 36 161-67m-119 81 119-46m-73 57 72-27" stroke="#94bb63" stroke-width="10"/>
+<path d="M-1 214Q100 138 224 196l-82 184H0Z" fill="#ffefc9"/>
+<path d="M0 279Q121 163 261 204L70 382H0Z" fill="#ffefc9"/>
+<path d="M0 320q152-147 305-88l-29 45Q149 241 0 369" fill="#dfe5a4"/>
+<path d="M0 307q62-48 110-49l-91 122H0Z" fill="#ffefc9"/>
+<g fill="#fffbee"><path d="M51 127q2-13 24-13 16-32 44-9 22-1 25 18Z"/><path d="M600 102q8-14 26-12 15-30 38-8 19-5 36 16Z"/></g>
+<g stroke="#37593b" stroke-width="3" stroke-linecap="round"><path d="M124 73q10-4 16 4 4-10 15-11m12-17q8-3 12 3 2-7 10-8m-51 93q6-2 11 5 4-7 11-6"/></g>
+<g transform="translate(614 151) scale(.87)">
+ <path d="M0 3v-35l24-22 27 25V3" fill="#fffae0"/><path d="M51 3v-32h44V3" fill="#ecae65"/><path d="M-6-27 23-58h51l26 30H47L23-49 1-25Z" fill="#c75131"/><path d="M16 3v-20h15V3M58-19h12v12H58z" fill="#235b39"/>
+</g>
+<path d="M601 170q-20-2-10-48 12-43 20 5t-10 43m106-17q-21-1-11-57 10-38 19 10t-8 47" fill="#488649"/>
+<ellipse cx="397" cy="345" rx="269" ry="19" fill="#365e2d" opacity=".35"/>
+<!-- Groceries -->
+<use xlink:href="#sprig" transform="translate(279 211) rotate(-42)"/>
+<use xlink:href="#leaf" color="#438442" transform="translate(326 200) rotate(10) scale(1.22)"/>
+<use xlink:href="#leaf" color="#1c653e" transform="translate(308 207) rotate(-27) scale(1.12)"/>
+<use xlink:href="#leaf" color="#81aa3d" transform="translate(379 197) rotate(18) scale(.94)"/>
+<g transform="translate(222 142) rotate(-29)">
+ <rect x="-34" y="-118" width="68" height="248" rx="34" fill="#c56625"/>
+ <rect x="-34" y="-118" width="59" height="248" rx="30" fill="#ed9f37"/>
+ <g fill="#ffdc83"><path id="slash" d="M-27-78q8-23 44-13-9 16-44 13Z"/><use xlink:href="#slash" y="35"/><use xlink:href="#slash" y="70"/><use xlink:href="#slash" y="105"/></g>
+ <rect x="-29" y="-110" width="54" height="210" rx="28" fill="url(#dots)" opacity=".34"/>
+</g>
+<use xlink:href="#carrot" transform="translate(468 124) rotate(22) scale(.95)"/>
+<use xlink:href="#carrot" transform="translate(504 155) rotate(43) scale(.88)"/>
+<use xlink:href="#sprig" transform="translate(540 241) rotate(30) scale(1.1)"/>
+<use xlink:href="#leaf" color="#478c42" transform="translate(535 239) rotate(57) scale(.86)"/>
+<g transform="translate(399 142) rotate(-16)">
+ <path d="M-29 44v-83q19-56 23-66h17l20 67v82Z" fill="#faeed5"/>
+ <path d="M9-99 31-39v83H13Z" fill="#e1cab0"/><rect x="-14" y="-112" width="34" height="17" rx="4" fill="#1a6044"/>
+ <path fill="#78b8b8" d="M-29-37h60v57h-60z"/><path fill="#fff8e1" d="M-1-26q-22 25 0 30 21-6 0-30"/>
+</g>
+<use xlink:href="#orange" transform="translate(286 163) rotate(13)"/>
+<use xlink:href="#tomato" transform="translate(354 176) rotate(14) scale(1.12)"/>
+<use xlink:href="#tomato" transform="translate(229 199) rotate(-21) scale(.88)"/>
+<g transform="translate(444 194)">
+ <circle r="60" fill="#296f41"/>
+ <path d="M-52 36q-25-82 42-94 62-11 49 63Q1-25-52 36" fill="#92bd44"/>
+ <path d="M-55-33q49-4 72 44 14-35 52-43Q70 51 5 58q-66-7-60-91" fill="#579934"/>
+ <path d="M9 50q-8-53-45-64M4 21l5-22m-11 8-27-3m42 52q-2-40 35-61m-17 18 13 1" stroke="#c3db72" stroke-width="4" stroke-linecap="round"/>
+</g>
+<use xlink:href="#orange" transform="translate(519 204) rotate(23) scale(.9)"/>
+<!-- Wooden slats, nails and a folded gingham towel -->
+<g transform="rotate(3 377 268)">
+ <path d="M198 212h321v120H198Z" fill="#75391b"/>
+ <path d="m519 212 79-23v115l-79 28" fill="#994620"/>
+ <use xlink:href="#plank" x="198" y="211"/><use xlink:href="#plank" x="198" y="253"/><use xlink:href="#plank" x="198" y="295"/>
+ <path d="m518 211 83-25v34l-83 26zm0 42 83-27v33l-83 29zm0 42 83-29v33l-83 31" fill="#bb6027"/>
+ <path d="M193 204h327v16H193z" fill="#ffc16a"/><path d="m520 204 85-26v16l-85 26" fill="#ce7937"/>
+ <path d="M206 219h21v111h-21zm279 0h21v111h-21" fill="#f9ad58"/>
+ <path d="M218 229v2m0 83v2m278-87v2m0 83v2" stroke="#894521" stroke-width="6" stroke-linecap="round"/>
+ <path d="M239 203q17-20 38-4 23 9 50 0-8 55-1 99-32-11-55-4l-37-7q-1-47 5-84Z" fill="url(#cloth)"/>
+ <path d="M264 201q-10 38-5 91l13 3q-10-43-8-94m48 1q-13 43-3 92l-13-2q-3-50 16-90" fill="#994c32" opacity=".25"/>
+ <g transform="translate(399 274) rotate(-8)">
+ <ellipse rx="51" ry="34" fill="#ffe2a7" stroke="#93451d" stroke-width="3"/>
+ <ellipse rx="45" ry="29" stroke="#93451d" stroke-width="1.5" stroke-dasharray="3 3"/>
+ <path fill="#285a36" d="M-4 19Q-10-4 23-15 29 14-4 19M-8 8Q-31 8-28-12-9-13-8 8"/><path stroke="#ffe2a7" stroke-width="2" d="M-6 19 13 0"/>
+ </g>
+</g>
+<use xlink:href="#sprig" transform="translate(203 318) rotate(-76) scale(.85)"/>
+<use xlink:href="#tomato" transform="translate(172 297) rotate(-9) scale(1.28)"/>
+<use xlink:href="#tomato" transform="translate(228 326) rotate(21) scale(.87)"/>
+<g transform="translate(570 316) rotate(-24)">
+ <ellipse rx="59" ry="39" fill="#ef9b19"/><ellipse cy="-7" rx="56" ry="39" fill="#ffcb24"/>
+ <path d="M-43-21q-27-2-25 13 1 8 22 6m92-5q19 8 20-6 2-9-14-11" fill="#ffcb24"/>
+ <path d="M-48-22q-2-46-40-55-7 39 40 55m1 0q-12-47 28-60 11 33-28 60" fill="#19603b"/>
+ <path d="M-18-25q11-5 25-2m9 0 4 2" stroke="#fff485" stroke-width="5" stroke-linecap="round"/>
+</g>
+<use xlink:href="#orange" transform="translate(638 299) rotate(29) scale(.8)"/>
+</svg>

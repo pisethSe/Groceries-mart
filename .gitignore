@@ -1,0 +1,13 @@
+.next/
+node_modules/
+*.tsbuildinfo
+.env*
+!.env.example
+next-env.d.ts
+.DS_Store
+*.log
+public/vendor/
+.agents/
+
+test-results/
+playwright-report/
