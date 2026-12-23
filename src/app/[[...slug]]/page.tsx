@@ -16,7 +16,7 @@ export default async function Page({
     )
   )
     notFound();
-  const api = process.env.LARAVEL_URL ?? "http://127.0.0.1:8000";
+  const api = process.env.LARAVEL_URL ?? "http://127.0.0.1:8099";
   const response = await fetch(api + "/api/catalog", {
     cache: "no-store",
     signal: AbortSignal.timeout(10000),

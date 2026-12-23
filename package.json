@@ -9,7 +9,8 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "dev": "concurrently --kill-others -n laravel,next \"pnpm api\" \"next dev -H 0.0.0.0\"",
-    "api": "php backend/artisan serve --no-reload --host=127.0.0.1 --port=8000",
+    "preview": "concurrently --kill-others -n laravel,next \"pnpm api\" \"pnpm start -p 3000\"",
+    "api": "php backend/artisan serve --no-reload --host=127.0.0.1 --port=8099",
     "build": "next build",
     "start": "next start -H 0.0.0.0",
     "test": "tsc --noEmit && cd backend && php artisan test",

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const api = process.env.LARAVEL_URL ?? "http://127.0.0.1:8000";
+const api = process.env.LARAVEL_URL ?? "http://127.0.0.1:8099";
 const laravelRoutes = [
   "api",
   "admin",

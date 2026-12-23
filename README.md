@@ -24,7 +24,7 @@ pnpm run setup
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The development command runs Next.js on port 3000 and Laravel on port 8000. Use the Next.js URL for all roles.
+Open [localhost:3000](http://localhost:3000). The development command runs Next.js on port 3000 and Laravel on port 8099. Use the Next.js URL for all roles.
 
 Setup installs PHP dependencies, creates `backend/.env` and an application key on first use, migrates SQLite and links uploaded files. It seeds a new database with 38 products across eight categories. Repeat runs preserve the database.
 
@@ -60,8 +60,8 @@ Use `CHROMIUM_PATH` to select an installed browser or `MARKET_URL` to select ano
 
 ## Deployment notes
 
-- Run `pnpm build` followed by `pnpm start` for the Next.js service. Run Laravel separately, serving only `backend/public` through a PHP web server. For a local production-build check, `pnpm api` runs the PHP development server.
-- Set `LARAVEL_URL` before building and starting Next.js if the internal Laravel URL differs from `http://127.0.0.1:8000`. Set `APP_URL` in Laravel to the public storefront URL.
+- Run `pnpm build` followed by `pnpm start` for the Next.js service. Run Laravel separately, serving only `backend/public` through a PHP web server. For a local production-build check, run `pnpm preview` after `pnpm build` to start both services together.
+- Set `LARAVEL_URL` before building and starting Next.js if the internal Laravel URL differs from `http://127.0.0.1:8099`. Set `APP_URL` in Laravel to the public storefront URL.
 - Set a private application key, `APP_ENV=production`, `APP_DEBUG=false` and secure cookies over HTTPS. Keep the SQLite database and uploads on persistent storage. Back up both. Leave `DEMO_PASSWORD` unset.
 - Configure mail for password recovery and provide Google OAuth credentials if enabling Google sign-in. Replace sample store, delivery and payment details before taking real orders.
 
