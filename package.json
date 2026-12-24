@@ -1,6 +1,7 @@
 {
   "name": "groceries-mart",
   "private": true,
+  "type": "module",
   "author": "pisethSe",
   "license": "MIT",
   "version": "1.0.0",
@@ -13,9 +14,14 @@
     "api": "php backend/artisan serve --no-reload --host=127.0.0.1 --port=8099",
     "build": "next build",
     "start": "next start -H 0.0.0.0",
-    "test": "tsc --noEmit && cd backend && php artisan test",
+    "test": "tsc --noEmit && pnpm test:unit && cd backend && php artisan test --testsuite=Feature",
     "postinstall": "node scripts/assets.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:unit": "node --test tests/*.test.mjs && cd backend && php artisan test --testsuite=Unit",
+    "format:check": "prettier --check . && cd backend && php vendor/bin/pint --test",
+    "format": "prettier --write . && cd backend && php vendor/bin/pint",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:motion": "node scripts/motion.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

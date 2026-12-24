@@ -44,19 +44,29 @@ Add at least $15 in groceries and apply `MARKET10` for 10% off, up to $5. The sa
 
 ## Verify changes
 
+Run the following from the repository root after setup. Set `CHROMIUM_PATH` to use an installed Chromium browser, or install the Playwright version with `pnpm exec playwright install chromium`.
+
 ```sh
+pnpm format:check
 pnpm test
+pnpm test:e2e
 pnpm build
 ```
 
-The first command checks TypeScript and runs the Laravel test suite against isolated test data. For browser tests, keep the app running with sample products and run these commands from another terminal.
+- `pnpm format:check` runs Prettier and Laravel Pint. Use `pnpm format` to apply their fixes.
+- `pnpm test` checks TypeScript and runs the JavaScript and PHP unit tests plus Laravel feature tests. Use `pnpm test:unit` for just the unit tests.
+- `pnpm test:e2e` starts Next.js on port 3100 and Laravel on port 8101. It creates a temporary SQLite store with disposable users, places a test order and checks mobile navigation and motion preferences. Stop any running Next.js development server for this checkout before starting the suite.
+
+### Check the production build
+
+After `pnpm build`, start `pnpm preview` and use another terminal for the following checks. Both expect the sample catalog. Set `MARKET_URL` to target another test server.
 
 ```sh
-pnpm exec playwright install chromium
 pnpm test:browser
+pnpm test:motion
 ```
 
-Use `CHROMIUM_PATH` to select an installed browser or `MARKET_URL` to select another test server.
+The browser suite exercises guest shopping. The motion check samples browser frame intervals during shelf and free-delivery transitions at 1280 and 390 pixels wide. It reports the average frame rate and 95th percentile interval. A 60 Hz display allows about 16.7 ms per frame. The check fails if the 95th percentile exceeds 17 ms. Device load and image caching affect the results.
 
 ## Deployment notes
 

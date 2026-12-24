@@ -68,6 +68,16 @@ export type Session = {
 };
 export type Result = { message: string | null; redirect: string };
 export const money = (n: number | string) => "$" + Number(n).toFixed(2);
+export function cartCount(cart: Session["cart"] = {}) {
+  return Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+}
+
+// Delivery is based on the merchandise subtotal before discounts.
+export function deliveryProgress(subtotal: number, threshold: number) {
+  if (threshold <= 0) return 1;
+  return Math.min(1, Math.max(0, subtotal / threshold));
+}
+
 export function matches(product: Product, q: string) {
   return [product.name, product.brand, product.description].some((field) =>
     field?.toLowerCase().includes(q.trim().toLowerCase()),

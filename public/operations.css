@@ -500,6 +500,18 @@ a.brand,
 .alert-error-custom {
   background: #fae9df;
 }
+@keyframes show-notice {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+.account-pages main > .alert,
+.alert-success-custom,
+.alert-error-custom,
+.delivery .alert-custom {
+  animation: show-notice 200ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
 .back-to-top {
   position: fixed;
   bottom: 24px;
@@ -535,16 +547,29 @@ footer,
 }
 @media (max-width: 991.98px) {
   .sidebar {
-    display: none;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s 240ms;
   }
   .sidebar.show {
-    display: flex;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
   }
-  .sidebar-overlay.show {
+  .sidebar-overlay {
     position: fixed;
     inset: 0;
     background: #19251d66;
     z-index: 1039;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  .sidebar-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
   }
   .content {
     margin-left: 0;
@@ -617,6 +642,12 @@ footer,
   .delivery .numbers > * {
     overflow-wrap: anywhere;
   }
+}
+html[data-reduced="true"] *,
+html[data-reduced="true"] *::before,
+html[data-reduced="true"] *::after {
+  transition: none !important;
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

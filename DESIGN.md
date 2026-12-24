@@ -27,6 +27,12 @@ Fraunces sets the English display headings. Use DM Sans for controls, prices and
 
 The storefront rules live in [globals.css](src/app/globals.css). Laravel views share [operations.css](public/operations.css). Run the browser checks after changing labels or layouts and inspect both English and Khmer.
 
+## Motion
+
+Use short transitions to show a change in state. The product shelf moves in the direction of the selected arrow. Cart quantities, totals and the delivery bar reflect the confirmed basket. Keep buttons stationary while the numbers change.
+
+Use transform and opacity for motion, with the same ease-out curve across the store. Avoid continuous animations. Honor both the device preference for reduced motion and the account setting under Settings → Accessibility. Every action must still work with motion disabled.
+
 ## References
 
 The category shelf draws on [DoorDash on Mobbin](https://mobbin.com/screens/aac80df9-0dfc-436c-bfe9-4d7724e2ac6b?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp). The product unit, price and add control draw on [Instacart on Mobbin](https://mobbin.com/screens/bb5bf097-6bc4-432c-87cd-a5948bef6b50?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp).

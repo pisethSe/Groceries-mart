@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="{{ app()->getLocale() }}" data-reduced="{{ session('settings.reduce_animations') ? 'true' : 'false' }}">
 <head>
 <meta charset="utf-8">
 <title>@yield('title') · Groceries-mart</title>

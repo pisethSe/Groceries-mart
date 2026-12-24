@@ -19,6 +19,9 @@ test("guest cart, discounts, search and saved products", async ({ page }) => {
   await expect(page.locator(".product h3")).toHaveText("Avocados");
   await page.locator(".product a").click();
   await expect(page.getByRole("heading", { name: "Avocados" })).toBeVisible();
+  await page.getByLabel("Add Avocados", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "Cart (6)" })).toBeVisible();
+  await expect(page.locator(".detail .stepper")).toBeVisible();
 });
 
 test("category and language switches work from mobile", async ({ page }) => {

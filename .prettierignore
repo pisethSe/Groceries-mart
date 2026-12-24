@@ -1,0 +1,3 @@
+# PHP source is formatted with Laravel Pint.
+backend/
+pnpm-lock.yaml

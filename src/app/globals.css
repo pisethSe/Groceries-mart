@@ -31,6 +31,7 @@
   --line: #e1e5dc;
   --paper: #fffef9;
   --cream: #ffefc9;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 body {
   margin: 0;
@@ -55,15 +56,16 @@ select {
 a,
 button,
 summary {
-  transition:
-    color 0.15s,
-    background-color 0.15s,
-    border-color 0.15s,
-    opacity 0.15s;
+  transition: opacity 150ms var(--ease-out);
 }
 button:disabled {
   opacity: 0.48;
   cursor: default;
+}
+/* One network request locks every cart control. Keep unrelated cards still. */
+main[data-updating="true"]
+  :is(.heart, .add:has(svg), .stepper button):disabled {
+  opacity: 1;
 }
 a:hover,
 summary:hover,
@@ -256,6 +258,7 @@ summary {
   font-size: 15px;
 }
 .cartbtn b {
+  text-align: center;
   border-radius: 50%;
   background: #ffffeb;
   color: var(--green);
@@ -446,6 +449,7 @@ summary {
   gap: 16px;
 }
 .product {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -472,6 +476,7 @@ summary {
   object-fit: contain;
 }
 .heart {
+  z-index: 1;
   position: absolute;
   top: 8px;
   right: 8px;
@@ -505,6 +510,27 @@ summary {
 .stepper {
   justify-content: space-between;
   min-width: 96px;
+}
+/* Reserve the same space for the add button and the expanded quantity control. */
+@container (width < 158px) {
+  .price-line strong {
+    font-size: 16px;
+  }
+  .price-line .stepper {
+    min-width: 88px;
+  }
+  .price-line .stepper button {
+    min-width: 32px;
+  }
+}
+@container (width < 142px) {
+  .price-line {
+    flex-direction: column;
+    align-items: start;
+  }
+  .price-line :is(.add, .stepper) {
+    align-self: end;
+  }
 }
 .stepper button {
   min-width: 34px;
@@ -703,11 +729,27 @@ textarea,
 .cartline > strong {
   text-align: right;
 }
+.delivery-progress {
+  display: grid;
+  gap: 8px;
+}
+.delivery-progress > div {
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.delivery-progress span {
+  display: block;
+  height: 5px;
+  transform-origin: left center;
+  background: #398459;
+  transition: transform 320ms var(--ease-out);
+}
 .toast {
   position: fixed;
   bottom: 24px;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -899,7 +941,7 @@ html[lang="km"] h2 {
     right: 4px;
   }
   .price-line strong {
-    font-size: 17px;
+    font-size: 16px;
   }
   .departments {
     grid-auto-columns: calc((100% - 36px) / 3.18);
@@ -1040,16 +1082,108 @@ html[lang="km"] h2 {
   .stepper {
     min-width: 88px;
   }
-  .price-line {
-    align-items: start;
-    flex-direction: column;
-  }
-  .price-line .add {
-    align-self: end;
-    margin-top: -34px;
-  }
   .offer {
     flex-wrap: wrap;
+  }
+}
+/* The browser controls frame pacing. Only transform and opacity interpolate. */
+@keyframes market-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--enter-x, 0), var(--enter-y, 6px));
+  }
+}
+@keyframes market-confirm {
+  from {
+    transform: scale(0.78);
+    opacity: 0.55;
+  }
+}
+.shelf[data-direction] {
+  --enter-y: 0;
+  --enter-x: 14px;
+  animation: market-enter 260ms var(--ease-out);
+}
+.shelf[data-direction="previous"] {
+  --enter-x: -14px;
+}
+.popover {
+  --enter-y: -6px;
+}
+.popover,
+.toast,
+.transfer-fields,
+.empty,
+.columns > .summary {
+  animation: market-enter 200ms var(--ease-out);
+}
+.cartbtn b,
+.saved-count,
+.heart[aria-pressed="true"] svg {
+  animation: market-confirm 200ms var(--ease-out);
+}
+.price-line .stepper {
+  transform-origin: right center;
+  animation: market-confirm 180ms var(--ease-out);
+}
+.stepper span > span,
+.summary strong > span {
+  display: inline-block;
+  --enter-y: 4px;
+  animation: market-enter 160ms var(--ease-out);
+}
+.hero-copy,
+.promo-art,
+.harvest,
+.detail-photo img {
+  transition:
+    transform 380ms var(--ease-out),
+    opacity 240ms var(--ease-out);
+}
+.harvest {
+  transform-origin: bottom right;
+}
+@starting-style {
+  .hero-copy,
+  .promo-art,
+  .harvest {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .departments img,
+  .product-photo img,
+  .btn .lucide-arrow-right,
+  .more .lucide-arrow-right {
+    transition: transform 240ms var(--ease-out);
+  }
+  html[data-reduced="false"] {
+    .hero:has(.btn:hover) .harvest {
+      transform: scale(1.045);
+    }
+    .detail-photo:hover img {
+      transform: scale(1.04);
+    }
+    :is(.departments a, .product a):hover img {
+      transform: translateY(-3px) scale(1.04);
+    }
+    :is(.btn, .more):hover .lucide-arrow-right {
+      transform: translateX(3px);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-reduced="false"] .harvest {
+    transform: scale(1.018);
+  }
+  html[data-reduced="false"] :is(.stepper button, .add, .heart, .circle) svg {
+    transition: transform 150ms var(--ease-out);
+  }
+  html[data-reduced="false"]
+    :is(.stepper button, .add, .heart, .circle):enabled:active
+    svg {
+    transform: scale(0.84);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1060,8 +1194,11 @@ html[lang="km"] h2 {
     animation: none !important;
   }
 }
-html[data-reduced="true"] * {
+html:not([data-reduced="false"]) *,
+html:not([data-reduced="false"]) *::before,
+html:not([data-reduced="false"]) *::after {
   transition: none !important;
+  animation: none !important;
 }
 html[data-font="large"] {
   font-size: 112.5%;
@@ -1126,6 +1263,9 @@ html[data-theme="dark"] {
   --ink: #f6f6ef;
   --muted: #c3d1c4;
   --line: #415549;
+}
+html[data-theme="dark"] .delivery-progress span {
+  background: #b7dfad;
 }
 html[data-theme="dark"]
   :is(

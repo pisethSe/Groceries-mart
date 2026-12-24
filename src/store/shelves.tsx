@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import {
   ArrowRight,
   ChevronDown,
@@ -34,6 +36,19 @@ function department(c: Category, km: boolean) {
       : c.km
     : departments[c.name]?.[0] || c.name;
 }
+
+// Let Next serve cached, device-sized images for the local seed photos.
+// Remote and merchant-managed images keep their original URLs.
+function thumbnail(src: string) {
+  return getImageProps({
+    src,
+    width: 180,
+    height: 152,
+    alt: "",
+    unoptimized: !src.startsWith("/images/products/"),
+  }).props;
+}
+
 function CategoryRow() {
   const { catalog, t, km } = useStore();
 
@@ -55,7 +70,7 @@ function CategoryRow() {
           return (
             <Link key={c.id} href={"/category/" + c.id}>
               <div style={{ background: preset?.[2] ?? "#eff4e7" }}>
-                <img src={src} alt="" width="98" height="84" />
+                <img {...thumbnail(src)} />
               </div>
               {department(c, km)}
             </Link>
@@ -108,7 +123,9 @@ export function Stepper({
       >
         <Minus size={17} />
       </button>
-      <span aria-live="polite">{qty}</span>
+      <span aria-live="polite">
+        <span key={qty}>{qty}</span>
+      </span>
       <button
         aria-label={t("Add one ", "បន្ថែម ") + p.name}
         disabled={busy || qty >= p.stock}
@@ -136,22 +153,22 @@ function Save({ p }: { p: Product }) {
     </button>
   );
 }
-function Grid({ products }: { products: Product[] }) {
+function Grid({
+  products,
+  direction,
+}: {
+  products: Product[];
+  direction?: "next" | "previous";
+}) {
   const { t } = useStore();
   return (
-    <div className="shelf">
+    <div className="shelf" data-direction={direction}>
       {products.map((p) => (
         <article key={p.id} className="product">
           <Save p={p} />
           <Link href={"/products/" + p.id}>
             <div className="product-photo">
-              <img
-                src={p.image}
-                alt=""
-                width="180"
-                height="152"
-                loading="lazy"
-              />
+              <img {...thumbnail(p.image)} />
             </div>
             <h3>{p.name}</h3>
             <p>{p.unit || t("Each", "មួយ")}</p>
@@ -173,12 +190,21 @@ export function Home() {
     banner?.link && /^(\/(?![\/\\])|https:\/\/)/.test(banner.link)
       ? banner.link
       : "/products";
-  const [start, setStart] = useState(0);
+  const [{ start, direction }, setPicks] = useState<{
+    start: number;
+    direction?: "next" | "previous";
+  }>({ start: 0 });
   const picks = catalog.products.slice(start, start + 6);
+  function preparePicks(offset: number) {
+    for (const product of catalog.products.slice(offset, offset + 6)) {
+      const { src, srcSet } = thumbnail(product.image);
+      preload(src, { as: "image", imageSrcSet: srcSet, fetchPriority: "low" });
+    }
+  }
   return (
     <>
       <section className="hero">
-        <div className="hero-copy">
+        <div className="hero-copy" key={"copy-" + slide}>
           <h1>
             {banner ? (
               km ? (
@@ -218,6 +244,7 @@ export function Home() {
           </Link>
         </div>
         <img
+          key={"art-" + slide}
           className={banner?.image_path ? "promo-art" : "harvest"}
           src={
             banner?.image_path
@@ -253,7 +280,11 @@ export function Home() {
               className="circle"
               disabled={!start}
               aria-label={t("Previous picks", "មុន")}
-              onClick={() => setStart(Math.max(0, start - 6))}
+              onPointerEnter={() => start && preparePicks(start - 6)}
+              onFocus={() => preparePicks(start - 6)}
+              onClick={() =>
+                setPicks({ start: start - 6, direction: "previous" })
+              }
             >
               <ChevronLeft size={19} />
             </button>
@@ -261,13 +292,15 @@ export function Home() {
               className="circle"
               disabled={start + 6 >= catalog.products.length}
               aria-label={t("Next picks", "បន្ទាប់")}
-              onClick={() => setStart(start + 6)}
+              onPointerEnter={() => preparePicks(start + 6)}
+              onFocus={() => preparePicks(start + 6)}
+              onClick={() => setPicks({ start: start + 6, direction: "next" })}
             >
               <ChevronRight size={19} />
             </button>
           </div>
         </div>
-        <Grid products={picks} />
+        <Grid key={start} products={picks} direction={direction} />
       </section>
       <Offers />
       <section className="section">

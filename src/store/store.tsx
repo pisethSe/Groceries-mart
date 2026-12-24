@@ -23,6 +23,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  cartCount,
   matches,
   money,
   type Catalog,
@@ -63,7 +64,7 @@ function Header() {
   const [query, setQuery] = useState(params.get("q") || "");
   const bar = useRef<HTMLElement>(null);
   const user = session?.user;
-  const count = Object.values(session?.cart ?? {}).reduce((a, b) => a + b, 0);
+  const count = cartCount(session?.cart);
   const suggestions = query.trim()
     ? catalog.products.filter((p) => matches(p, query)).slice(0, 5)
     : [];
@@ -184,7 +185,9 @@ function Header() {
             >
               <Heart size={24} />
               {!!session?.saved.length && (
-                <span className="saved-count">{session.saved.length}</span>
+                <span key={session.saved.length} className="saved-count">
+                  {session.saved.length}
+                </span>
               )}
             </Link>
             <div className="relative">
@@ -250,7 +253,7 @@ function Header() {
             >
               <ShoppingBasket size={21} />
               <span className="max-sm:hidden">{t("Cart", "កន្ត្រក")}</span>
-              <b>{count}</b>
+              <b key={count}>{count}</b>
             </Link>
           </nav>
         </div>
@@ -330,7 +333,8 @@ export default function Store({
     root.dataset.layout = prefs?.layout || "grid";
     root.dataset.font = prefs?.font_size || "default";
     root.dataset.contrast = String(!!prefs?.high_contrast);
-    root.dataset.reduced = String(!!prefs?.reduce_animations);
+    // Wait for the account preference before starting any motion.
+    root.dataset.reduced = String(!session || !!prefs?.reduce_animations);
     system.addEventListener("change", sync);
     return () => system.removeEventListener("change", sync);
   }, [session, km]);
@@ -431,7 +435,7 @@ export default function Store({
         {t("Skip to content", "ទៅកាន់មាតិកា")}
       </a>
       <Header />
-      <main className="wrap" id="main">
+      <main className="wrap" id="main" data-updating={busy}>
         {error && (
           <div role="alert" className="alert">
             {error}{" "}
@@ -446,7 +450,7 @@ export default function Store({
         {content}
       </main>
       {message && (
-        <div role="status" className="toast">
+        <div role="status" className="toast" key={message}>
           {message}
           <button aria-label="Close" onClick={() => notice("")}>
             <X size={18} />

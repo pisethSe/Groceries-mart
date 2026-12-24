@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Trash2, Check, MapPin } from "lucide-react";
-import { money } from "./model";
+import { deliveryProgress, money } from "./model";
 import { Empty, Trail, useStore } from "./store";
 import { Stepper } from "./shelves";
 
@@ -53,12 +53,27 @@ function Summary({ checkout }: { checkout: boolean }) {
         {t("Delivery", "ដឹកជញ្ជូន")}
         <span>{delivery ? money(delivery) : t("Free", "ឥតគិតថ្លៃ")}</span>
       </div>
-      {!!delivery && (
-        <p className="text-sm">
-          {t("Add ", "បន្ថែម ")}
-          {money(threshold - subtotal)}
-          {t(" for free delivery", " សម្រាប់ការដឹកជញ្ជូនឥតគិតថ្លៃ")}
-        </p>
+      {threshold > 0 && (
+        <div className="delivery-progress">
+          <div aria-hidden="true">
+            <span
+              style={{
+                transform: `scaleX(${deliveryProgress(subtotal, threshold)})`,
+              }}
+            />
+          </div>
+          <p className="text-sm">
+            {delivery ? (
+              <>
+                {t("Add ", "បន្ថែម ")}
+                {money(threshold - subtotal)}
+                {t(" for free delivery", " សម្រាប់ការដឹកជញ្ជូនឥតគិតថ្លៃ")}
+              </>
+            ) : (
+              t("Free delivery unlocked", "ទទួលបានការដឹកជញ្ជូនឥតគិតថ្លៃ")
+            )}
+          </p>
+        </div>
       )}
       {!!discount && (
         <div className="split">
@@ -66,9 +81,13 @@ function Summary({ checkout }: { checkout: boolean }) {
           <span>−{money(discount)}</span>
         </div>
       )}
-      <strong className="split border-t border-line pt-4 text-xl">
+      <strong
+        className="split border-t border-line pt-4 text-xl"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {t("Total", "សរុប")}
-        <span>{money(total)}</span>
+        <span key={total}>{money(total)}</span>
       </strong>
       {checkout ? (
         <button form="checkout" disabled={busy} className="btn">
@@ -195,7 +214,7 @@ function Delivery() {
         </select>
       </label>
       {payment !== "COD" && (
-        <>
+        <div className="fields transfer-fields">
           <p>
             {t(
               "Submit a transfer reference for manual verification. No money is transferred here.",
@@ -214,7 +233,7 @@ function Delivery() {
               name="slip_image"
             />
           </label>
-        </>
+        </div>
       )}
     </form>
   );
